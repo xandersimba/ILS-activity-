@@ -1,0 +1,255 @@
+import java.util.Scanner;
+
+public class HeroVsMonster {
+    
+    // Element advantage mapping
+    static class ElementAdvantage {
+        public static boolean hasAdvantage(String attacker, String defender) {
+            if (attacker.equalsIgnoreCase("Water") && defender.equalsIgnoreCase("Fire")) return true;
+            if (attacker.equalsIgnoreCase("Fire") && defender.equalsIgnoreCase("Air")) return true;
+            if (attacker.equalsIgnoreCase("Air") && defender.equalsIgnoreCase("Earth")) return true;
+            if (attacker.equalsIgnoreCase("Earth") && defender.equalsIgnoreCase("Water")) return true;
+            return false;
+        }
+    }
+    
+    static class Character {
+        String name;
+        int hp;
+        int baseDamage;
+        String element;
+        
+        public Character(String name, int hp, int baseDamage) {
+            this.name = name;
+            this.hp = hp;
+            this.baseDamage = baseDamage;
+        }
+        
+        public void setElement(String element) {
+            this.element = element;
+        }
+        
+        public int calculateDamage(Character opponent) {
+            int damage = baseDamage;
+            if (ElementAdvantage.hasAdvantage(this.element, opponent.element)) {
+                damage += 10;
+            }
+            return damage;
+        }
+        
+        public void takeDamage(int damage) {
+            hp -= damage;
+            if (hp < 0) hp = 0;
+        }
+        
+        public boolean isAlive() {
+            return hp > 0;
+        }
+    }
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Display title
+        System.out.println("========================================");
+        System.out.println("     HERO VS MONSTER BATTLE ARENA");
+        System.out.println("========================================\n");
+        
+        // Select Hero Class
+        System.out.println("SELECT YOUR HERO CLASS:");
+        System.out.println("1. Healer   (HP: 120, Damage: 15)");
+        System.out.println("2. Tank     (HP: 150, Damage: 10)");
+        System.out.println("3. Assassin (HP: 80, Damage: 30)");
+        System.out.print("Enter choice (1-3): ");
+        int heroChoice = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+        
+        Character hero = null;
+        switch (heroChoice) {
+            case 1:
+                hero = new Character("Healer", 120, 15);
+                break;
+            case 2:
+                hero = new Character("Tank", 150, 10);
+                break;
+            case 3:
+                hero = new Character("Assassin", 80, 30);
+                break;
+            default:
+                System.out.println("Invalid choice! Defaulting to Healer.");
+                hero = new Character("Healer", 120, 15);
+        }
+        
+        System.out.println("✓ You selected: " + hero.name + "\n");
+        
+        // Select Hero Element
+        System.out.println("SELECT YOUR HERO'S ELEMENTAL POWER:");
+        System.out.println("1. Water");
+        System.out.println("2. Fire");
+        System.out.println("3. Air");
+        System.out.println("4. Earth");
+        System.out.print("Enter choice (1-4): ");
+        int heroElementChoice = scanner.nextInt();
+        scanner.nextLine();
+        
+        String heroElement = null;
+        switch (heroElementChoice) {
+            case 1:
+                heroElement = "Water";
+                break;
+            case 2:
+                heroElement = "Fire";
+                break;
+            case 3:
+                heroElement = "Air";
+                break;
+            case 4:
+                heroElement = "Earth";
+                break;
+            default:
+                System.out.println("Invalid choice! Defaulting to Fire.");
+                heroElement = "Fire";
+        }
+        
+        hero.setElement(heroElement);
+        System.out.println("✓ You selected: " + heroElement + " element\n");
+        
+        // Select Monster Type
+        System.out.println("SELECT THE MONSTER TYPE:");
+        System.out.println("1. Goblin (HP: 90, Damage: 15)");
+        System.out.println("2. Orc    (HP: 120, Damage: 20)");
+        System.out.println("3. Dragon (HP: 150, Damage: 25)");
+        System.out.print("Enter choice (1-3): ");
+        int monsterChoice = scanner.nextInt();
+        scanner.nextLine();
+        
+        Character monster = null;
+        switch (monsterChoice) {
+            case 1:
+                monster = new Character("Goblin", 90, 15);
+                break;
+            case 2:
+                monster = new Character("Orc", 120, 20);
+                break;
+            case 3:
+                monster = new Character("Dragon", 150, 25);
+                break;
+            default:
+                System.out.println("Invalid choice! Defaulting to Goblin.");
+                monster = new Character("Goblin", 90, 15);
+        }
+        
+        System.out.println("✓ Monster encountered: " + monster.name + "\n");
+        
+        // Select Monster Element
+        System.out.println("SELECT THE MONSTER'S ELEMENTAL POWER:");
+        System.out.println("1. Water");
+        System.out.println("2. Fire");
+        System.out.println("3. Air");
+        System.out.println("4. Earth");
+        System.out.print("Enter choice (1-4): ");
+        int monsterElementChoice = scanner.nextInt();
+        scanner.nextLine();
+        
+        String monsterElement = null;
+        switch (monsterElementChoice) {
+            case 1:
+                monsterElement = "Water";
+                break;
+            case 2:
+                monsterElement = "Fire";
+                break;
+            case 3:
+                monsterElement = "Air";
+                break;
+            case 4:
+                monsterElement = "Earth";
+                break;
+            default:
+                System.out.println("Invalid choice! Defaulting to Water.");
+                monsterElement = "Water";
+        }
+        
+        monster.setElement(monsterElement);
+        System.out.println("✓ Monster's element: " + monsterElement + " element\n");
+        
+        // Battle begins
+        System.out.println("========================================");
+        System.out.println("            BATTLE STARTS!");
+        System.out.println("========================================\n");
+        
+        // Calculate damage for each character
+        int heroDamage = hero.calculateDamage(monster);
+        int monsterDamage = monster.calculateDamage(hero);
+        
+        // Display pre-battle stats
+        System.out.println("PRE-BATTLE STATS:");
+        System.out.println("-----------------------------------------");
+        System.out.println("HERO (" + hero.name + "):");
+        System.out.println("  HP: " + hero.hp);
+        System.out.println("  Base Damage: " + hero.baseDamage);
+        System.out.println("  Element: " + hero.element);
+        System.out.println();
+        System.out.println("MONSTER (" + monster.name + "):");
+        System.out.println("  HP: " + monster.hp);
+        System.out.println("  Base Damage: " + monster.baseDamage);
+        System.out.println("  Element: " + monster.element);
+        System.out.println("-----------------------------------------\n");
+        
+        // Apply damage
+        System.out.println("BATTLE ROUND:");
+        System.out.println("-----------------------------------------");
+        
+        // Hero attacks
+        System.out.println("HERO ATTACKS!");
+        System.out.println("  Damage Dealt: " + heroDamage);
+        if (ElementAdvantage.hasAdvantage(hero.element, monster.element)) {
+            System.out.println("  ★ ELEMENTAL ADVANTAGE! (+10 bonus damage)");
+        }
+        monster.takeDamage(heroDamage);
+        System.out.println("  " + monster.name + " HP: " + monster.hp);
+        System.out.println();
+        
+        // Monster attacks
+        System.out.println("MONSTER ATTACKS!");
+        System.out.println("  Damage Dealt: " + monsterDamage);
+        if (ElementAdvantage.hasAdvantage(monster.element, hero.element)) {
+            System.out.println("  ★ ELEMENTAL ADVANTAGE! (+10 bonus damage)");
+        }
+        hero.takeDamage(monsterDamage);
+        System.out.println("  " + hero.name + " HP: " + hero.hp);
+        System.out.println("-----------------------------------------\n");
+        
+        // Display battle results
+        System.out.println("========================================");
+        System.out.println("         BATTLE RESULTS");
+        System.out.println("========================================\n");
+        
+        System.out.println("FINAL STATS:");
+        System.out.println("  " + hero.name + " HP: " + hero.hp);
+        System.out.println("  " + monster.name + " HP: " + monster.hp);
+        System.out.println();
+        
+        // Determine winner
+        String winner;
+        if (hero.isAlive() && !monster.isAlive()) {
+            winner = "HERO (" + hero.name + ")";
+        } else if (monster.isAlive() && !hero.isAlive()) {
+            winner = "MONSTER (" + monster.name + ")";
+        } else if (hero.isAlive() && monster.isAlive()) {
+            if (hero.hp > monster.hp) {
+                winner = "HERO (" + hero.name + ") - More HP Remaining";
+            } else {
+                winner = "MONSTER (" + monster.name + ") - More HP Remaining";
+            }
+        } else {
+            winner = "DRAW - Both Defeated";
+        }
+        
+        System.out.println("========================================");
+        System.out.println("       🎉 WINNER: " + winner + " 🎉");
+        System.out.println("========================================");
+        
+        scanner.close();
+    }
+}
